@@ -4,6 +4,7 @@ import {
   getRotation, getFilteredCatalog, swapExercise, approvePlan, sendTestMessage, generatePlan,
 } from '../api';
 import ExerciseCard from './ExerciseCard';
+import { IconSend, IconRotate, IconCheckCircle } from './icons';
 
 export default function PlanReview() {
   const { id: recipientId } = useParams();
@@ -105,12 +106,16 @@ export default function PlanReview() {
       )}
 
       <div className="plan-actions">
-        <button disabled={busy} onClick={handleSendTest}>Send test message</button>
-        <button disabled={busy} className="secondary" onClick={handleRegenerate}>
-          {regenerating ? 'Regenerating...' : 'Regenerate plan'}
+        <button className="btn btn-secondary" disabled={busy} onClick={handleSendTest}>
+          <IconSend size={15} /> Send test message
+        </button>
+        <button className="btn btn-secondary" disabled={busy} onClick={handleRegenerate}>
+          <IconRotate size={15} /> {regenerating ? 'Regenerating...' : 'Regenerate plan'}
         </button>
         {rotation.status !== 'active' && (
-          <button disabled={busy} onClick={handleApprove}>Approve plan</button>
+          <button className="btn btn-primary" disabled={busy} onClick={handleApprove}>
+            <IconCheckCircle size={15} /> Approve plan
+          </button>
         )}
       </div>
 
@@ -131,17 +136,19 @@ export default function PlanReview() {
                       onSwap={() => setSwapTarget(isSwapping ? null : { dayOffset: day.day_offset, exerciseIndex })}
                     />
                     {isSwapping && (
-                      <select
-                        defaultValue=""
-                        onChange={(e) => e.target.value && handleSwap(day.day_offset, exerciseIndex, e.target.value)}
-                      >
-                        <option value="" disabled>Choose a replacement...</option>
-                        {catalog
-                          .filter((c) => c.session_role === exercise?.session_role)
-                          .map((c) => (
-                            <option key={c.id} value={c.id}>{c.name}</option>
-                          ))}
-                      </select>
+                      <div className="swap-select-wrap">
+                        <select
+                          defaultValue=""
+                          onChange={(e) => e.target.value && handleSwap(day.day_offset, exerciseIndex, e.target.value)}
+                        >
+                          <option value="" disabled>Choose a replacement...</option>
+                          {catalog
+                            .filter((c) => c.session_role === exercise?.session_role)
+                            .map((c) => (
+                              <option key={c.id} value={c.id}>{c.name}</option>
+                            ))}
+                        </select>
+                      </div>
                     )}
                   </div>
                 );

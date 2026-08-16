@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { clearToken } from '../api';
+import { IconCalendar, IconUserPlus, IconLogOut } from './icons';
 
 export default function AppShell() {
   const navigate = useNavigate();
@@ -10,22 +11,33 @@ export default function AppShell() {
   }
 
   return (
-    <div className="dashboard-page">
+    <div className="app-shell">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <header className="dashboard-header">
-        <h1>WhatsApp Flow</h1>
+        <div className="brand">
+          <span className="brand-mark" aria-hidden="true" />
+          <span className="brand-name">WhatsApp Flow</span>
+        </div>
         <nav className="main-nav">
-          <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>
-            Dashboard
+          <NavLink to="/" end className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+            <IconCalendar size={16} /> Dashboard
           </NavLink>
-          <NavLink to="/onboard" className={({ isActive }) => (isActive ? 'active' : '')}>
-            Add Recipient
+          <NavLink
+            to="/onboard"
+            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+          >
+            <IconUserPlus size={16} /> Add recipient
           </NavLink>
         </nav>
-        <button className="link-button" onClick={handleLogout}>
-          Log out
+        <button className="icon-button" onClick={handleLogout} title="Log out" aria-label="Log out">
+          <IconLogOut size={17} />
         </button>
       </header>
-      <Outlet />
+      <main id="main" className="dashboard-page">
+        <Outlet />
+      </main>
     </div>
   );
 }

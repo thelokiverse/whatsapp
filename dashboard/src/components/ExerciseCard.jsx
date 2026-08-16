@@ -1,4 +1,5 @@
 import { exerciseGifUrl } from '../api';
+import { IconSwap } from './icons';
 
 const ROLE_LABEL = { warmup: 'Warm-up', main: 'Main', cooldown: 'Cool-down' };
 
@@ -19,8 +20,8 @@ export default function ExerciseCard({ exercise, onSwap }) {
         <p className="muted">{exercise.duration_or_reps}</p>
         {!exercise.gif_url && <p className="muted">No demo video available for this one.</p>}
         {onSwap && (
-          <button className="link-button" onClick={onSwap}>
-            Swap
+          <button className="btn btn-ghost" onClick={onSwap}>
+            <IconSwap size={14} /> Swap
           </button>
         )}
       </div>

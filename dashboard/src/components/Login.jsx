@@ -26,27 +26,41 @@ export default function Login() {
 
   return (
     <div className="login-page">
-      <form className="login-card" onSubmit={handleSubmit}>
-        <h1>WhatsApp Flow</h1>
-        <p className="subtitle">Caregiver Dashboard</p>
-        <label>
-          Email
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        </label>
-        <label>
-          Password
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </label>
-        {error && <p className="error">{error}</p>}
-        <button type="submit" disabled={loading}>
-          {loading ? 'Logging in...' : 'Log in'}
-        </button>
-      </form>
+      <div className="login-page-inner">
+        <div className="brand">
+          <span className="brand-mark brand-mark-lg" aria-hidden="true" />
+        </div>
+        <form className="login-card" onSubmit={handleSubmit}>
+          <div>
+            <h1>Welcome back</h1>
+            <p className="subtitle">Sign in to the caregiver dashboard</p>
+          </div>
+          <label>
+            Email
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
+              required
+            />
+          </label>
+          <label>
+            Password
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
+              required
+            />
+          </label>
+          {error && <p className="error">{error}</p>}
+          <button className="btn btn-primary btn-block" type="submit" disabled={loading}>
+            {loading ? 'Logging in...' : 'Log in'}
+          </button>
+        </form>
+      </div>
     </div>
   );
 }
