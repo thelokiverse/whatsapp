@@ -1,3 +1,5 @@
+import { IconClock } from './icons';
+
 const PATTERN_LABEL = {
   on_time: 'Usually responds right on time',
   delayed: 'Usually responds a bit after the prompt',
@@ -10,7 +12,9 @@ export default function ResponseTiming({ timing }) {
 
   return (
     <div className="card">
-      <h2>Response timing</h2>
+      <h2>
+        <IconClock size={16} /> Response timing
+      </h2>
       {timing.pattern === 'no_data' ? (
         <p className="muted">{PATTERN_LABEL.no_data}</p>
       ) : (

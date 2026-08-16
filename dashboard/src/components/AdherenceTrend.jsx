@@ -1,3 +1,5 @@
+import { IconTrendingUp } from './icons';
+
 const ARROW = { up: '↑', down: '↓', flat: '→' };
 
 export default function AdherenceTrend({ trend }) {
@@ -5,7 +7,9 @@ export default function AdherenceTrend({ trend }) {
 
   return (
     <div className="card">
-      <h2>Adherence trend</h2>
+      <h2>
+        <IconTrendingUp size={16} /> Adherence trend
+      </h2>
       <div className="trend-comparison">
         <div className="trend-bar-group">
           <div className="trend-row-header">
